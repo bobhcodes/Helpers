@@ -2,14 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
     <Version>1.4.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Jaeger" Version="1.0.3" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="OpenTracing.Contrib.NetCore" Version="0.9.0" />
+    <PackageReference Include="Jaeger" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="OpenTracing.Contrib.NetCore" />
   </ItemGroup>
 
 </Project>
