@@ -7,7 +7,7 @@ namespace Helpers.Json.Tests
 {
 	public class IPEndPointConverter
 	{
-		private record Record([property: JsonConverter(typeof(Converters.JsonIPEndPointConverter))] IPEndPoint IPEndPoint);
+		private sealed record Record([property: JsonConverter(typeof(Converters.JsonIPEndPointConverter))] IPEndPoint IPEndPoint);
 
 		[Theory]
 		[InlineData(@"{""IPEndPoint"":null}")]

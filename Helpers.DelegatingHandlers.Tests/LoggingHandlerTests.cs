@@ -45,7 +45,7 @@ public class LoggingHandlerTests
 		public void Dispose() { }
 	}
 
-	private class Logger(string categoryName) : ILogger
+	private sealed class Logger(string categoryName) : ILogger
 	{
 		public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
 		public bool IsEnabled(LogLevel logLevel) => true;

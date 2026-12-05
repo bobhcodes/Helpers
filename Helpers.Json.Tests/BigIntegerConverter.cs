@@ -7,7 +7,7 @@ namespace Helpers.Json.Tests
 {
 	public class BigIntegerConverter
 	{
-		private record Record([property: JsonConverter(typeof(Converters.JsonBigIntegerConverter))] BigInteger BigInteger);
+		private sealed record Record([property: JsonConverter(typeof(Converters.JsonBigIntegerConverter))] BigInteger BigInteger);
 
 		[Theory]
 		[InlineData(@"{""BigInteger"":""-234702348570928347509283475023450987092834""}")]

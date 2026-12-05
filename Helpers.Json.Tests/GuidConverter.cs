@@ -7,7 +7,7 @@ namespace Helpers.Json.Tests
 {
 	public class GuidConverter
 	{
-		private record Record(
+		private sealed record Record(
 			Guid? WithoutConverter,
 			[property: JsonConverter(typeof(Converters.JsonGuidConverter))] Guid WithConverter);
 
