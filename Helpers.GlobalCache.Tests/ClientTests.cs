@@ -1,6 +1,6 @@
 ﻿namespace Helpers.GlobalCache.Tests;
 
-[Collection(nameof(NonParallelCollection))]
+[Collection(nameof(NonParallelCollectionDefinition))]
 public class ClientTests : IClassFixture<Fixtures.ClientFixture>
 {
 	private readonly IClient _sut;

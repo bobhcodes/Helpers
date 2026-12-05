@@ -1,4 +1,4 @@
 ﻿namespace Xunit;
 
-[CollectionDefinition(nameof(NonParallelCollection), DisableParallelization = true)]
-public class NonParallelCollection { }
+[CollectionDefinition(nameof(NonParallelCollectionDefinition), DisableParallelization = true)]
+public class NonParallelCollectionDefinition { }

@@ -1,6 +1,6 @@
 ﻿namespace Helpers.GlobalCache.Tests;
 
-[Collection(nameof(NonParallelCollection))]
+[Collection(nameof(NonParallelCollectionDefinition))]
 public class ServiceTests : IClassFixture<Fixtures.ServiceFixture>
 {
 	private readonly IService _service;

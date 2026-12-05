@@ -2,7 +2,7 @@
 
 namespace Helpers.GlobalCache.Tests;
 
-[Collection(nameof(NonParallelCollection))]
+[Collection(nameof(NonParallelCollectionDefinition))]
 public class DependencyInjectionTests : IClassFixture<Fixtures.ServiceProviderFixture>
 {
 	private readonly IServiceProvider _serviceProvider;
