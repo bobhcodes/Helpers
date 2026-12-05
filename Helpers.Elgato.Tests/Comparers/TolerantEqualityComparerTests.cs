@@ -14,7 +14,7 @@ public class TolerantEqualityComparerTests
 	[InlineData(3, 0, false)]
 	public void Test1(int left, int right, bool expected)
 	{
-		IEqualityComparer<int> sut = TolerantEqualityComparer<int>.One;
+		var sut = TolerantEqualityComparer<int>.One;
 
 		var actual = sut.Equals(left, right);
 

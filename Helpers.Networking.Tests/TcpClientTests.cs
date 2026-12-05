@@ -10,7 +10,7 @@ public class TcpClientTests
 	[InlineData("riswhois.ripe.net", 43, "\n", "-i 32934\n")]
 	public async Task SendAndReceive(string hostname, ushort port, string newLine, string message)
 	{
-		Helpers.Networking.Clients.ITcpClient sut;
+		Helpers.Networking.Clients.Concrete.TcpClient sut;
 		sut = new Helpers.Networking.Clients.Concrete.TcpClient(hostname, port, newLine);
 
 		using var cts = new CancellationTokenSource(millisecondsDelay: 10_000);

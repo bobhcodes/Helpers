@@ -17,7 +17,7 @@ public class DeserializationTest
 	[InlineData(@"{""Unit"":""Minute"",""Count"":30}", Units.Minute, 30)]
 	public void JsonDeserializationTests(string json, Units unit, double count)
 	{
-		IInterval? actual = JsonSerializer.Deserialize<Interval>(json);
+		var actual = JsonSerializer.Deserialize<Interval>(json);
 
 		Assert.NotNull(actual);
 		Assert.Equal(unit, actual.Unit);
@@ -65,7 +65,7 @@ public class DeserializationTest
 				.Build();
 		}
 
-		IInterval actual = new Interval();
+		var actual = new Interval();
 		configuration.Bind(actual);
 
 		Assert.Equal(unit, actual.Unit);
@@ -102,7 +102,7 @@ public class DeserializationTest
 
 		Assert.NotNull(options);
 
-		IInterval actual = options.Value;
+		var actual = options.Value;
 
 		Assert.NotNull(actual);
 		Assert.Equal(unit, actual.Unit);

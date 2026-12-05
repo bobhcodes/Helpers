@@ -45,14 +45,14 @@ public class SolutionTests
 
 	private async static IAsyncEnumerable<IReadOnlyCollection<string>> GetDeploymentPhasesAsync()
 	{
-		IReadOnlyDictionary<string, IReadOnlyCollection<string>> projectDependencies;
+		Dictionary<string, IReadOnlyCollection<string>> projectDependencies;
 		{
 			var root = FindSolutionRoot();
 			projectDependencies = await GetSolutionProjectDependenciesAsync(root)
 				.ToDictionaryAsync(kvp => kvp.Key, kvp => kvp.Value);
 		}
 
-		ICollection<ICollection<string>> phases = new List<ICollection<string>>();
+		var phases = new List<ICollection<string>>();
 
 		while (phases.Sum(ss => ss.Count) < projectDependencies.Count)
 		{
