@@ -1,4 +1,5 @@
 ﻿using Helpers.Zim.Models.Generated;
+using System.Xml;
 using System.Xml.Serialization;
 
 namespace Helpers.Zim.Tests;
@@ -12,9 +13,10 @@ public class SerializationTests
 		// Arrange
 		var serializer = new XmlSerializer(typeof(metalinkType));
 		using var stream = new FileStream(path: Path.Combine(paths), FileMode.Open, FileAccess.Read, FileShare.Read);
+		using var reader = XmlReader.Create(stream);
 
 		// Act
-		var meta = serializer.Deserialize(stream) as metalinkType;
+		var meta = serializer.Deserialize(reader) as metalinkType;
 
 		// Assert
 		Assert.NotNull(meta);
@@ -38,11 +40,12 @@ public class SerializationTests
 		// Arrange
 		var path = Path.Combine(paths);
 		using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+		using var reader = XmlReader.Create(stream);
 
 		var serializer = new XmlSerializer(typeof(feedType));
 		// Act
 
-		var feed = serializer.Deserialize(stream) as feedType;
+		var feed = serializer.Deserialize(reader) as feedType;
 
 		// Assert
 		Assert.NotNull(feed);

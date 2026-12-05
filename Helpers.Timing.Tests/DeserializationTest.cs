@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
+using System.Xml;
 using System.Xml.Serialization;
 
 namespace Helpers.Timing.Tests;
@@ -36,7 +37,8 @@ public class DeserializationTest
 
 			var bytes = System.Text.Encoding.UTF8.GetBytes(xml);
 			using var stream = new MemoryStream(bytes);
-			actual = serializer.Deserialize(stream) as Interval;
+			using var reader = XmlReader.Create(stream);
+			actual = serializer.Deserialize(reader) as Interval;
 		}
 
 		Assert.NotNull(actual);

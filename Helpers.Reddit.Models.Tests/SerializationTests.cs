@@ -1,4 +1,5 @@
-﻿using System.Xml.Serialization;
+﻿using System.Xml;
+using System.Xml.Serialization;
 using Xunit;
 
 namespace Helpers.Reddit.Models.Tests;
@@ -15,8 +16,9 @@ public class SerializationTests
 		{
 			var path = Path.Combine(paths);
 			await using var stream = File.OpenRead(path);
+			using var reader = XmlReader.Create(stream);
 			var serializer = new XmlSerializer(typeof(Generated.feedType));
-			feed = serializer.Deserialize(stream) as Generated.feedType;
+			feed = serializer.Deserialize(reader) as Generated.feedType;
 		}
 
 		Assert.NotNull(feed);
