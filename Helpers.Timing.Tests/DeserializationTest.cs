@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
+using System.Xml;
 using System.Xml.Serialization;
 
 namespace Helpers.Timing.Tests;
@@ -16,7 +17,7 @@ public class DeserializationTest
 	[InlineData(@"{""Unit"":""Minute"",""Count"":30}", Units.Minute, 30)]
 	public void JsonDeserializationTests(string json, Units unit, double count)
 	{
-		IInterval? actual = JsonSerializer.Deserialize<Interval>(json);
+		var actual = JsonSerializer.Deserialize<Interval>(json);
 
 		Assert.NotNull(actual);
 		Assert.Equal(unit, actual.Unit);
@@ -36,7 +37,8 @@ public class DeserializationTest
 
 			var bytes = System.Text.Encoding.UTF8.GetBytes(xml);
 			using var stream = new MemoryStream(bytes);
-			actual = serializer.Deserialize(stream) as Interval;
+			using var reader = XmlReader.Create(stream);
+			actual = serializer.Deserialize(reader) as Interval;
 		}
 
 		Assert.NotNull(actual);
@@ -63,7 +65,7 @@ public class DeserializationTest
 				.Build();
 		}
 
-		IInterval actual = new Interval();
+		var actual = new Interval();
 		configuration.Bind(actual);
 
 		Assert.Equal(unit, actual.Unit);
@@ -100,7 +102,7 @@ public class DeserializationTest
 
 		Assert.NotNull(options);
 
-		IInterval actual = options.Value;
+		var actual = options.Value;
 
 		Assert.NotNull(actual);
 		Assert.Equal(unit, actual.Unit);

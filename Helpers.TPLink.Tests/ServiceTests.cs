@@ -3,7 +3,7 @@ using System.Net.NetworkInformation;
 
 namespace Helpers.TPLink.Tests;
 
-[Collection(nameof(NonParallelCollection))]
+[Collection(nameof(NonParallelCollectionDefinition))]
 public class ServiceTests(Fixtures.Fixture fixture) : IClassFixture<Fixtures.Fixture>
 {
 	private static readonly IPEndPoint _broadcastEndPoint = IPEndPoint.Parse("192.168.1.255:" + Constants.Port);

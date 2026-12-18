@@ -33,7 +33,7 @@ public class UserAgentHandlerTests
 		public Task<HttpResponseMessage> GetAsync() => httpClient.GetAsync("http://localhost/");
 	}
 
-	private class MockingHandler : DelegatingHandler
+	private sealed class MockingHandler : DelegatingHandler
 	{
 		protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 		{

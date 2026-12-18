@@ -79,7 +79,7 @@ public class RetryHandlerTests(RetryHandlerTests.Fixture fixture) : IClassFixtur
 			=> httpClient.GetAsync($"status/{statusCode:D}", cancellationToken);
 	}
 
-	private class MockingDelegatingHandler : DelegatingHandler
+	private sealed class MockingDelegatingHandler : DelegatingHandler
 	{
 		protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
 		{

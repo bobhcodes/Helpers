@@ -18,8 +18,10 @@ public class TolerantEqualityComparer<T> : IEqualityComparer<T>
 
 	public int GetHashCode([DisallowNull] T obj) => obj?.GetHashCode() ?? 0;
 
+#pragma warning disable CA1000 // Do not declare static members on generic types
 	public static TolerantEqualityComparer<T> Zero => new(T.Zero);
 	public static TolerantEqualityComparer<T> One => new(T.One);
 	public static TolerantEqualityComparer<T> Two => new(T.Parse("2", CultureInfo.InvariantCulture));
 	public static TolerantEqualityComparer<T> Ten => new(T.Parse("10", CultureInfo.InvariantCulture));
+#pragma warning restore CA1000 // Do not declare static members on generic types
 }

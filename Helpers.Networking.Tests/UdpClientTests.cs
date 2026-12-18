@@ -3,7 +3,7 @@
 [Collection(nameof(CollectionDefinition.NonParallelCollectionDefinitionClass))]
 public class UdpClientTests : IClassFixture<Fixtures.UdpClientFixture>
 {
-	private readonly Clients.IUdpClient _sut;
+	private readonly Clients.Concrete.UdpClient _sut;
 
 	public UdpClientTests(Fixtures.UdpClientFixture udpClientFixture)
 	{

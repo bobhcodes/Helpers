@@ -7,7 +7,7 @@ namespace Helpers.Networking.Tests;
 public class SocketClientTests : IClassFixture<Fixtures.SocketClientFixture>
 {
 	private readonly EndPoint _endPoint;
-	private readonly Clients.ISocketClient _sut;
+	private readonly Clients.Concrete.SocketClient _sut;
 
 	public SocketClientTests(Fixtures.SocketClientFixture socketClientFixture)
 	{

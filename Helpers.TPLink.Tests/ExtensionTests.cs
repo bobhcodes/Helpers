@@ -1,6 +1,6 @@
 ﻿namespace Helpers.TPLink.Tests;
 
-[Collection(nameof(NonParallelCollection))]
+[Collection(nameof(NonParallelCollectionDefinition))]
 public class ExtensionTests
 {
 	[Theory]

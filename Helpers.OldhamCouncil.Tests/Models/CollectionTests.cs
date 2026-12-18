@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Xml;
 using System.Xml.Serialization;
 using Xunit;
 
@@ -14,7 +15,8 @@ public class CollectionTests
 		var serializer = _xmlSerializerFactory.CreateSerializer(typeof(T));
 		var bytes = _encoding.GetBytes(xml);
 		using var stream = new MemoryStream(bytes);
-		return (T)serializer.Deserialize(stream)!;
+		using var reader = XmlReader.Create(stream);
+		return (T)serializer.Deserialize(reader)!;
 	}
 
 	[Theory]
